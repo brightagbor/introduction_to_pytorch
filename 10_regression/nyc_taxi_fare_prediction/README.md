@@ -3,7 +3,7 @@
 ### `Prediction task`: Estimate the taxi fare (fare_amount) using information available when a passenger requests a trip.
 
 
-**Component** | Technology
+**Component** & Technology
 1. Programming language | Python
 2. Dep Learning | PyTorch
 3. Data manipulation | Pandas, Numpy
@@ -15,6 +15,22 @@
 9. Model persistence | PyTorch state_dit, Joblib
 10. Deployment | FastAPI
 11. Dataset | NYC TLC Yellow Taxi
+
+
+
+| Component | Technology |
+| --- | --- |
+| Programming language | Python |
+| Deep Learning | PyTorch |
+| Data manipulation | Pandas, NumPy |
+| Classical ML | Scikit-Learn |
+| Statistical analysis | SciPy |
+| Visualisation | Matplotlib, Seaborn |
+| Experiment tracking | Optuna |
+| Interactive analysis | Jupyter |
+| Model persistence | PyTorch `state_dict`, Joblib |
+| Deployment | FastAPI |
+| Dataset | NYC TLC Yellow Taxi |
 
 
 #### Dataset (NYC TLC Yellow Taxi)
