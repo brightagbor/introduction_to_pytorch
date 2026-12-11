@@ -1,0 +1,21 @@
+---
+# hello.yaml
+"apple": "I am a red fruit"
+1: "This is Kunal's roll number"
+
+# Lists(list is represented using a dash)
+fruits:
+  - apple
+  - mango
+  - banana
+  - Banana 
+# NOTE: YAML is case sensitive
+cities:
+  - new delhi
+  - mumbai
+  - gujrat
+
+# Save the same data so you don't rely on indentation
+new_cities: [new delhi, mumbai]
+---
+{mango: yellow fruit, age: 56}

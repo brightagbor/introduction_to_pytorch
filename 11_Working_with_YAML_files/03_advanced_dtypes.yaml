@@ -1,0 +1,113 @@
+# Specifying the type of a list
+student: !!seq
+ - marks
+ - name
+ - roll_no
+
+# The above list can be written as in the below
+cities: [new delhi, mumbai]
+
+# SOme of the keyusu of teh sequence may be empty
+# This is known as sparse sequence
+sparse seq: 
+ - hey
+ - how
+ - 
+ - Null
+ - sup
+
+# Nested sequence
+items:
+-
+ - mango
+ - apple
+ - banana
+-
+ - marks
+ - roll number
+ - date
+
+# KEY: VALUE pairs are called maps
+!!map
+
+# Nested mappings: map within a map
+name: Bright Agbor
+role:
+  age: 78
+  job: student
+
+# The above is the same as writing the below
+name: Bright Agbor
+role: {age: 78, job: student}
+
+# PAIRS: KEYS May have duplicate values
+# !!pairs
+
+# The below will be a hash table containing arrays
+pair exmple: !!pairs
+ - job: student
+ - job: teacher
+
+# The above is same as
+pair example: !!pairs [job: student, job: teacher]
+
+# !!set will allow you to have unique values
+# The below writes only the keys without the values
+
+names: !!set
+? name: Bright Agbor
+? school: University of Uyo
+? department: Computer Engineering
+
+# Dictionary !!omap
+people: !!omap
+  - Bright:
+      name: Bright Agbor
+      age: 78
+      height: 67.8
+  - Comfort:
+      name: Comfort Joseph Ihechi
+      age: 56
+      height: 56.5
+
+# Reusing some properties
+likings:
+  fav fruit: mango
+  dislike: grapes
+
+person1:
+  name: Bright Agbor
+  fav fruit: mango
+  dislike: grapes
+
+person2:
+  name: Augustine Agbor
+  fav fruit: mango
+  dislike: grapes
+
+person3:
+  name: Thomas Agbor
+  fav fruit: mango
+  dislike: grapes
+
+# We can use anchors to avoid repetition in the above
+# Reusing some properties
+# Anchors mean; what do you want to copy and how do you want to copy it
+likings: &likes
+  fav fruit: mango
+  dislike: grapes
+
+person1:
+  name: Bright Agbor
+  <<: *likes
+  dislikes: berries
+
+person2:
+  name: Augustine Agbor
+  <<: *likes
+  dislikes: football
+
+person3:
+  name: Thomas Agbor
+  <<: *likes
+  dislikes:  

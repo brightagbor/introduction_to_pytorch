@@ -1,0 +1,65 @@
+---
+# string variables
+# 3 ways to represent strings
+myname: Bright Agbor
+Laptop_brand: "Dell"
+job: 'Deep Learning Engineer'
+
+# Strings with diffferent lines
+bio: |
+ Hey my name is Bright Agbor.
+ I am a very nice dude.
+
+# Write a single line in multiple lines
+message: >
+ this will
+ all be
+ in one single line
+
+# The above is same as
+message: this will all be in one single line
+
+# Integer types
+number: 5473
+
+# Floating values
+marks: 98.76
+
+# Boolean values
+# False can be written as: No, n, N, false, False, FALSE
+booleanValue: No
+
+# True can be written as:
+# true -> yes, y, Y
+
+
+# Specifying the datatypes
+# Double exclamation is used to specify the datatype
+zero: !!int 0
+positiveNum: !!int 45
+negaiveNum: !!int -45
+binaryNum: !!int 0b1101
+octalNum: !!int 06574
+hexNum: !!int 0x45
+commaValue: !!int +540_000 # 540,000
+exponential numbers: 6.023E
+
+# Floating point numbers
+marks: !!float 56.89
+infinite: !!float .inf
+not a num: .nan
+
+# Boolean values
+booleanValue: !!bool No
+
+# Null values
+surname: !!null Null # or null NULL ~
+~: This is a null key
+
+#dates and time in yaml
+date: 2024-12-14
+
+date: !!timestamp 2002-12-14
+india time: 2001-12-15T02:59:43.10 +5:30
+no time zone: 2001-12-15T02:59:43.10
+
