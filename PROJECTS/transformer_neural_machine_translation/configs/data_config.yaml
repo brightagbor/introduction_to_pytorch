@@ -1,0 +1,37 @@
+# Configuration-driven tokenizer
+dataset:
+  name: opus-100
+  source_language: en
+  target_language: fr
+
+  train:
+    souce: data/raw/opus-100-corpus/opus.en-fr-train.en
+    souce: data/raw/opus-100-corpus/opus.en-fr-train.fr
+
+  validation:
+    souce: data/raw/opus-100-corpus/opus.en-fr-dev.en
+    souce: data/raw/opus-100-corpus/opus.en-fr-dev.fr
+
+  test:
+    souce: data/raw/opus-100-corpus/opus.en-fr-test.en
+    souce: data/raw/opus-100-corpus/opus.en-fr-test.fr
+
+tokenizer:
+  algorithm: BPE
+  implementation: huggingface_tokenizers
+  shared_vocabulary: 2
+
+  vocab_size: 160000
+  min_frequency: 2
+
+  normalization: NF
+  pre_frequency: ByteLevel
+
+  special_tokens:
+  pad: 0
+  unk: 1
+  bos: 2
+  eos: 3
+
+  add_bos: true
+  add_eos: true

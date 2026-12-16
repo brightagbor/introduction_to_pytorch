@@ -18,6 +18,14 @@ venv/
 
 # ZIP / archive files
 *.zip
+*.tar.gz
+*.gz
+
 
 # Monitoring data
 data/monitoring_records.csv
+
+*data/raw/
+*data/processed/
+*.en
+*.fr
