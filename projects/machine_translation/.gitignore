@@ -29,3 +29,12 @@ data/monitoring_records.csv
 *data/processed/
 *.en
 *.fr
+
+# Images
+*.png
+*.jpeg
+*.jpg
+
+# data files
+*.json
+*.csv
