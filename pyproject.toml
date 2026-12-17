@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transformer-neural_machine_translation"
+version = "0.1.0"
+decription = "English-French Transformer Neural Machine Translation"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "tokenizers",
+    "numpy",
+    "pandas",
+    "PyYAML",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[tool.setuptools.package.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
