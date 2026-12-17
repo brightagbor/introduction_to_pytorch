@@ -12,7 +12,7 @@ from transformer_nmt.data.tokenizer import (
 def test_tokenizer_training_and_special_token():
 
     special_tokens = [
-        "[PAD]", "[UNK]", "BOS", "[EOS]"
+        "[PAD]", "[UNK]", "[BOS]", "[EOS]"
     ]
 
     corpus = [

@@ -19,13 +19,21 @@ dataset:
 tokenizer:
   algorithm: BPE
   implementation: huggingface_tokenizers
-  shared_vocabulary: 2
+  shared_vocabulary: true
 
-  vocab_size: 160000
+  vocab_size: 16000
   min_frequency: 2
 
   normalization: NF
   pre_frequency: ByteLevel
+
+  add_prefix_space: false
+
+  special_tokens:
+  pad: "[PAD]"
+  unk: "[UNK]"
+  bos: "[BOS]"
+  eos: "[EOS]"
 
   special_tokens:
   pad: 0
@@ -35,3 +43,19 @@ tokenizer:
 
   add_bos: true
   add_eos: true
+
+  output:
+    tokenizer: model_artifacts/metadata/tokenizer/shared_bpe_tokenizer.json
+    config: model_artifacts/metadata/tokenizer/tokenizer_config.json
+
+analysis:
+  output_dir: reports/tokenization
+  save_sentence_statistics: true
+  generate_plots: true
+
+  percentiles:
+    - 50
+    - 90
+    - 95
+    - 99
+    - 99.9

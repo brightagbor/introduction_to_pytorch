@@ -1,5 +1,10 @@
-import pytest
+# test teh corpus reader
+# these test checks:
+#   Correct ssentence-pair reading.
+#   Detection of unequal file lengths
+#   Exclusion of blank sentences fom tokenizer training.
 
+import pytest
 
 from transformer_nmt.data.corpus import (
     read_parallel_corpus, parallel_corpus_iterator
