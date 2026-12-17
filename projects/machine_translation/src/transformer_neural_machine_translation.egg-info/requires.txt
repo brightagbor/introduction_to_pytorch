@@ -1,0 +1,13 @@
+torch
+tokenizers
+numpy
+pandas
+PyYAML
+matplotlib
+seaborn
+scikit-learn
+
+[dev]
+pytest
+pytest-cov
+ruff

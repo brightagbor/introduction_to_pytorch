@@ -3,9 +3,9 @@ requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "transformer-neural_machine_translation"
+name = "machine_translation"
 version = "0.1.0"
-decription = "English-French Transformer Neural Machine Translation"
+description = "English-French Transformer Neural Machine Translation"
 requires-python = ">=3.10"
 dependencies = [
     "torch",
@@ -21,7 +21,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ruff"]
 
-[tool.setuptools.package.find]
+[tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
