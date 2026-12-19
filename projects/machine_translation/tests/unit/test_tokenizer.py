@@ -1,19 +1,17 @@
-# test tokenizer
-# the tokenizer tests check training, special-token IDs, encoding/decoding and saving/loading.
+import pytest
 
 from transformer_nmt.data.tokenizer import (
     create_bpe_tokenizer,
     train_bpe_tokenizer,
     save_tokenizer,
     load_tokenizer,
+    get_special_token_ids,
+    encode_batch,
 )
 
 
-def test_tokenizer_training_and_special_token():
-
-    special_tokens = [
-        "[PAD]", "[UNK]", "[BOS]", "[EOS]"
-    ]
+@pytest.fixture
+def trained_tokenizer():
 
     corpus = [
         "Hello world.",
@@ -21,78 +19,153 @@ def test_tokenizer_training_and_special_token():
         "Bonjour le monde.",
         "Bonjour tout le monde.",
         "Machine learning.",
-        "Apprentissage automatique."
+        "Apprentissage automatique.",
+        "Comment allez-vous ?",
+        "How are you?",
     ]
 
     tokenizer, trainer = create_bpe_tokenizer(
         vocab_size=300,
         min_frequency=1,
-        special_tokens=special_tokens,
-        add_prefix_space=False
     )
 
-    tokenizer = train_bpe_tokenizer(
-        tokenizer, trainer, iter(corpus)
+    return train_bpe_tokenizer(
+        tokenizer,
+        trainer,
+        iter(corpus),
     )
 
-    assert tokenizer.get_vocab_size() > 4
 
-    assert tokenizer.token_to_id("[PAD]") == 0
-    assert tokenizer.token_to_id("[UNK]") == 1
-    assert tokenizer.token_to_id("[BOS]") == 2
-    assert tokenizer.token_to_id("[EOS]") == 3
+def test_tokenizer_training_and_special_tokens(
+    trained_tokenizer,
+):
 
-def test_tokenizer_encoding_and_decoding():
+    assert trained_tokenizer.get_vocab_size() > 4
 
-    corpus = [
-        "Hello world.",
-        "Bonjour le monde.",
-        "Machine learning.",
-        "Apprentissage automatique."
-    ]
+    ids = get_special_token_ids(trained_tokenizer)
 
-    tokenizer, trainer = create_bpe_tokenizer(
-        vocab_size=300,
-        min_frequency=1,
-        add_prefix_space=False
-    )
+    assert ids == {
+        "[PAD]": 0,
+        "[UNK]": 1,
+        "[BOS]": 2,
+        "[EOS]": 3,
+    }
 
-    tokenizer = train_bpe_tokenizer(
-        tokenizer, trainer, iter(corpus)
-    )
+
+def test_tokenizer_encoding_and_decoding(
+    trained_tokenizer,
+):
 
     text = "Bonjour le monde."
-    encoded = tokenizer.encode(text)
-    decoded = tokenizer.decode(encoded.ids)
+
+    encoded = trained_tokenizer.encode(
+        text,
+        add_special_tokens=False,
+    )
+
+    decoded = trained_tokenizer.decode(encoded.ids)
 
     assert decoded == text
 
-def test_tokenizer_save_and_load(tmp_path):
 
-    corpus = [
+def test_tokenizer_batch_encoding(
+    trained_tokenizer,
+):
+
+    texts = [
         "Hello world.",
         "Bonjour le monde.",
-        "Machine learning."
+        "How are you?",
     ]
 
-    tokenizer, trainer = create_bpe_tokenizer(
-        vocab_size=300, min_frequency=1
+    result = encode_batch(
+        trained_tokenizer,
+        texts,
+        add_bos=True,
+        add_eos=True,
+        padding=True,
     )
 
-    tokenizer = train_bpe_tokenizer(
-        tokenizer,
-        trainer,
-        iter(corpus)
+    assert len(result["input_ids"]) == 3
+
+    assert len(result["attention_mask"]) == 3
+
+    assert len(set(
+        len(ids) for ids in result["input_ids"]
+    )) == 1
+
+    for ids, mask in zip(
+        result["input_ids"],
+        result["attention_mask"],
+    ):
+
+        assert ids[0] == 2
+        assert ids[mask.index(0) - 1 if 0 in mask else -1] == 3
+
+
+def test_tokenizer_truncation(
+    trained_tokenizer,
+):
+
+    text = "Hello world. " * 30
+
+    result = encode_batch(
+        trained_tokenizer,
+        [text],
+        add_bos=True,
+        add_eos=True,
+        max_length=16,
+        padding=True,
     )
+
+    ids = result["input_ids"][0]
+
+    assert len(ids) == 16
+    assert ids[0] == 2
+    assert ids[-1] == 3
+
+
+def test_tokenizer_save_and_load(
+    trained_tokenizer,
+    tmp_path,
+):
 
     tokenizer_path = tmp_path / "tokenizer.json"
-    save_tokenizer(tokenizer, tokenizer_path)
 
-    loaded_tokenizer = load_tokenizer(tokenizer_path)
+    save_tokenizer(
+        trained_tokenizer,
+        tokenizer_path,
+    )
+
+    loaded_tokenizer = load_tokenizer(
+        tokenizer_path
+    )
 
     text = "Hello world."
 
     assert (
-        tokenizer.encode(text).ids
+        trained_tokenizer.encode(text).ids
         == loaded_tokenizer.encode(text).ids
     )
+
+    assert (
+        trained_tokenizer.get_vocab_size()
+        == loaded_tokenizer.get_vocab_size()
+    )
+
+
+def test_missing_tokenizer():
+
+    with pytest.raises(FileNotFoundError):
+
+        load_tokenizer("missing_tokenizer.json")
+
+
+def test_invalid_batch(trained_tokenizer):
+
+    with pytest.raises(ValueError):
+
+        encode_batch(
+            trained_tokenizer,
+            [],
+        )

@@ -1,0 +1,19 @@
+{
+    "dataset": "opus-100",
+    "source_language": "en",
+    "target_language": "fr",
+    "algorithm": "ByteLevel BPE",
+    "special_tokens": {
+        "[PAD]": 0,
+        "[UNK]": 1,
+        "[BOS]": 2,
+        "[EOS]": 3
+    },
+    "requested_vocab_size": 16000,
+    "min_frequency": 2,
+    "shared_vocabulary": true,
+    "training_files": [
+        "data/raw/opus-100-corpus/opus.en-fr-train.en",
+        "data/raw/opus-100-corpus/opus.en-fr-train.fr"
+    ]
+}

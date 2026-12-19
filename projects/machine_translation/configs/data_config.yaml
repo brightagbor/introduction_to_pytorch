@@ -30,12 +30,12 @@ tokenizer:
   add_prefix_space: false
 
   special_tokens:
-  pad: "[PAD]"
-  unk: "[UNK]"
-  bos: "[BOS]"
-  eos: "[EOS]"
+    pad: "[PAD]"
+    unk: "[UNK]"
+    bos: "[BOS]"
+    eos: "[EOS]"
 
-  special_tokens:
+  special_token_ids:
     pad: 0
     unk: 1
     bos: 2
