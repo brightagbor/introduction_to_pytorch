@@ -10,10 +10,10 @@ from transformer_nmt.data.tokenizer import (
     get_special_token_ids,
 )
 
-
+# THis does not work in Jupyter Notebook
+# Instead use Path.cwd().parent
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-
-
+print(PROJECT_ROOT)
 def load_config():
     config_path = PROJECT_ROOT / "configs/data_config.yaml"
 
