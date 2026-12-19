@@ -101,7 +101,7 @@ def get_special_token_ids(tokenizer):
     """Retrieve special-token IDs."""
 
     token_ids = {
-        token: tokenizer.token_to_ids(token)
+        token: tokenizer.token_to_id(token)
         for token in SPECIAL_TOKENS
     }
 
