@@ -1,7 +1,7 @@
-from pathlib import Path
 import json
 import yaml
-
+from pathlib import Path
+from itertools import zip_longest
 
 from transformer_nmt.data.tokenizer import (
     create_bpe_tokenizer,
@@ -28,16 +28,22 @@ def training_corpus(source_path, target_path):
     Each pair contributes both languages to the shared
     vocabulary training corpus.
     """
-
+    sentinel = object()
     with (
         source_path.open(encoding="utf-8") as source_file,
         target_path.open(encoding="utf-8") as target_file,
     ):
 
         for line_number, (source, target) in enumerate(
-            zip(source_file, target_file),
+            zip_longest(source_file, target_file, fillvalue=sentinel),
             start=1,
         ):
+
+            if source is sentinel or target is sentinel:
+                raise ValueError(
+                    f"Parallel corpus alignment error"
+                    f" at line {line_number}"
+                )
 
             source = source.strip()
             target = target.strip()
