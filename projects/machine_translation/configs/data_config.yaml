@@ -5,16 +5,16 @@ dataset:
   target_language: fr
 
   train:
-    souce: data/raw/opus-100-corpus/opus.en-fr-train.en
-    souce: data/raw/opus-100-corpus/opus.en-fr-train.fr
+    source: data/raw/opus-100-corpus/opus.en-fr-train.en
+    target: data/raw/opus-100-corpus/opus.en-fr-train.fr
 
   validation:
-    souce: data/raw/opus-100-corpus/opus.en-fr-dev.en
-    souce: data/raw/opus-100-corpus/opus.en-fr-dev.fr
+    source: data/raw/opus-100-corpus/opus.en-fr-dev.en
+    target: data/raw/opus-100-corpus/opus.en-fr-dev.fr
 
   test:
-    souce: data/raw/opus-100-corpus/opus.en-fr-test.en
-    souce: data/raw/opus-100-corpus/opus.en-fr-test.fr
+    source: data/raw/opus-100-corpus/opus.en-fr-test.en
+    target: data/raw/opus-100-corpus/opus.en-fr-test.fr
 
 tokenizer:
   algorithm: BPE
