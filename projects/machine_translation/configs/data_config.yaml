@@ -36,10 +36,10 @@ tokenizer:
   eos: "[EOS]"
 
   special_tokens:
-  pad: 0
-  unk: 1
-  bos: 2
-  eos: 3
+    pad: 0
+    unk: 1
+    bos: 2
+    eos: 3
 
   add_bos: true
   add_eos: true
