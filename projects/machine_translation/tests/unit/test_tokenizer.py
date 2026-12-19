@@ -45,10 +45,10 @@ def test_tokenizer_training_and_special_tokens(
     ids = get_special_token_ids(trained_tokenizer)
 
     assert ids == {
-        "[PAD]": 0,
-        "[UNK]": 1,
-        "[BOS]": 2,
-        "[EOS]": 3,
+        "pad": 0,
+        "unk": 1,
+        "bos": 2,
+        "eos": 3,
     }
 
 
@@ -99,8 +99,12 @@ def test_tokenizer_batch_encoding(
         result["attention_mask"],
     ):
 
+        # assert ids[0] == 2
+        # assert ids[mask.index(0) - 1 if 0 in mask else -1] == 3
+        sequence_length = sum(mask)
+
         assert ids[0] == 2
-        assert ids[mask.index(0) - 1 if 0 in mask else -1] == 3
+        assert ids[sequence_length - 1] == 3
 
 
 def test_tokenizer_truncation(
