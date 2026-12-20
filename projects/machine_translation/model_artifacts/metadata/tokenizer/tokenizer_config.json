@@ -3,17 +3,24 @@
     "source_language": "en",
     "target_language": "fr",
     "algorithm": "ByteLevel BPE",
+    "vocab_size": 16000,
     "special_tokens": {
-        "[PAD]": 0,
-        "[UNK]": 1,
-        "[BOS]": 2,
-        "[EOS]": 3
+        "pad": 0,
+        "unk": 1,
+        "bos": 2,
+        "eos": 3
     },
     "requested_vocab_size": 16000,
     "min_frequency": 2,
     "shared_vocabulary": true,
-    "training_files": [
-        "data/raw/opus-100-corpus/opus.en-fr-train.en",
-        "data/raw/opus-100-corpus/opus.en-fr-train.fr"
-    ]
+    "training_data": {
+        "corpus_version": "v1",
+        "source_file": "data/processed/finalized/v1/train.en",
+        "target_file": "data/processed/finalized/v1/train.fr",
+        "source_sha256": "98b9654872936bf370126e0c83cde7e3368efcfb1393c049428efe856c23bcdc",
+        "target_sha256": "7546bb81b9ec00f7eb01aa4f5c969048dea187697df75a7902f72f0a4351d6aa",
+        "training_splits": [
+            "train"
+        ]
+    }
 }

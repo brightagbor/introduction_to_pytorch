@@ -1,5 +1,6 @@
 import json
 import yaml
+import hashlib
 from pathlib import Path
 from itertools import zip_longest
 
@@ -65,17 +66,42 @@ def training_corpus(source_path, target_path):
             )
 
 
+def calculate_sha256(file_path: Path) -> str:
+    """
+    Calculate the SHA-256 checksum of a file.
+
+    Reads the file in chunks to avoid loading large
+    corpus files entirely into memory.
+    """
+
+    digest = hashlib.sha256()
+
+    with file_path.open("rb") as file:
+
+        for chunk in iter(
+            lambda: file.read(1024 * 1024),
+            b"",
+        ):
+            digest.update(chunk)
+
+    return digest.hexdigest()
+
+
 def main():
 
     config = load_config()
 
-    dataset_config = config["dataset"]
+    dataset_config = config["processed_dataset"]
     tokenizer_config = config["tokenizer"]
 
     train_config = dataset_config["train"]
 
     source_path = PROJECT_ROOT / train_config["source"]
     target_path = PROJECT_ROOT / train_config["target"]
+
+    # Capture training corpus checksums before training.
+    source_sha256_before = calculate_sha256(source_path)
+    target_sha256_before = calculate_sha256(target_path)
 
     if not source_path.exists():
         raise FileNotFoundError(source_path)
@@ -101,6 +127,20 @@ def main():
         trainer,
         corpus,
     )
+
+    # Verify that the training corpus has not changed.
+    source_sha256_after = calculate_sha256(source_path)
+    target_sha256_after = calculate_sha256(target_path)
+
+    if source_sha256_before != source_sha256_after:
+        raise RuntimeError(
+            "English training corpus changed during tokenizer training."
+        )
+
+    if target_sha256_before != target_sha256_after:
+        raise RuntimeError(
+            "French training corpus changed during tokenizer training."
+        )
 
     special_ids = get_special_token_ids(tokenizer)
 
@@ -131,21 +171,64 @@ def main():
         tokenizer_path,
     )
 
+    # metadata = {
+    #     "dataset": dataset_config["name"],
+    #     "source_language": dataset_config["source_language"],
+    #     "target_language": dataset_config["target_language"],
+    #     "algorithm": "ByteLevel BPE",
+    #     "vocab_size": tokenizer.get_vocab_size(),
+    #     "special_tokens": special_ids,
+    #     "requested_vocab_size": tokenizer_config["vocab_size"],
+    #     "min_frequency": tokenizer_config["min_frequency"],
+    #     "shared_vocabulary": True,
+    #     "training_files": [
+    #         str(source_path.relative_to(PROJECT_ROOT)),
+    #         str(target_path.relative_to(PROJECT_ROOT)),
+    #     ],
+    # }
+
+
+    # Record the exact training corpus and its checksums.
+    training_data = {
+        "corpus_version": "v1",
+
+        "source_file": str(
+            source_path.relative_to(PROJECT_ROOT)
+        ),
+
+        "target_file": str(
+            target_path.relative_to(PROJECT_ROOT)
+        ),
+
+        "source_sha256": calculate_sha256(source_path),
+
+        "target_sha256": calculate_sha256(target_path),
+
+        "training_splits": [
+            "train"
+        ],
+    }
+
     metadata = {
         "dataset": dataset_config["name"],
         "source_language": dataset_config["source_language"],
         "target_language": dataset_config["target_language"],
+
         "algorithm": "ByteLevel BPE",
+
         "vocab_size": tokenizer.get_vocab_size(),
+
         "special_tokens": special_ids,
+
         "requested_vocab_size": tokenizer_config["vocab_size"],
+
         "min_frequency": tokenizer_config["min_frequency"],
+
         "shared_vocabulary": True,
-        "training_files": [
-            str(source_path.relative_to(PROJECT_ROOT)),
-            str(target_path.relative_to(PROJECT_ROOT)),
-        ],
+
+        "training_data": training_data,
     }
+
 
     config_path.parent.mkdir(
         parents=True,

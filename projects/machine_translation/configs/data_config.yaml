@@ -16,6 +16,15 @@ dataset:
     source: data/raw/opus-100-corpus/opus.en-fr-test.en
     target: data/raw/opus-100-corpus/opus.en-fr-test.fr
 
+processed_dataset:
+  name: opus-100
+  source_language: en
+  target_language: fr
+
+  train:
+    source: data/processed/finalized/v1/train.en
+    target: data/processed/finalized/v1/train.fr
+
 tokenizer:
   algorithm: BPE
   implementation: huggingface_tokenizers
@@ -44,9 +53,13 @@ tokenizer:
   add_bos: true
   add_eos: true
 
+  # output:
+  #   tokenizer: model_artifacts/metadata/tokenizer/shared_bpe_tokenizer.json
+  #   config: model_artifacts/metadata/tokenizer/tokenizer_config.json
+
   output:
-    tokenizer: model_artifacts/metadata/tokenizer/shared_bpe_tokenizer.json
-    config: model_artifacts/metadata/tokenizer/tokenizer_config.json
+    tokenizer: model_artifacts/metadata/tokenizer_filtered_v1/shared_bpe_tokenizer.json
+    config: model_artifacts/metadata/tokenizer_filtered_v1/tokenizer_config.json
 
 analysis:
   output_dir: reports/tokenization
