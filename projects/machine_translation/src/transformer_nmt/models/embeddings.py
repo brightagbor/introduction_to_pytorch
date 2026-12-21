@@ -91,3 +91,30 @@ class TokenEmbedding(nn.Module):
         embeddings = self.embedding(input_ids)
 
         return embeddings * self.scale
+
+
+class TransformerInputEmbedding(nn.Module):
+    """Combine token embeddings and positional encoding.
+    
+    Input:
+        input_ids: (B, L)
+
+    Output:
+        representations: (B, L, D)    
+    """
+
+    def __init__(self, token_embedding, positional_encoding):
+        super().__init__()
+
+        self.token_embedding = token_embedding
+        self.positional_encoding = positional_encoding
+
+    def forward(self, input_ids, position_offset=0):
+
+        embeddings = self.token_embedding(input_ids)
+        embeddings = self.positional_encoding(
+            embeddings, position_offset=position_offset
+        )
+
+
+        return embeddings

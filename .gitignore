@@ -29,5 +29,9 @@ data/monitoring_records.csv
 *data/processed/
 *.en
 *.fr
+
+
+# Ignore dataset files
 *.bin
 *.npy
+dataset_metadata.json

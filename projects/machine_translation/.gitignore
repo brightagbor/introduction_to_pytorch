@@ -39,8 +39,6 @@ data/monitoring_records.csv
 *.json
 *.csv
 
-
-
 # Ignore dataset files
 *.bin
 *.npy
