@@ -38,3 +38,5 @@ data/monitoring_records.csv
 # data files
 *.json
 *.csv
+*.bin
+*.npy
