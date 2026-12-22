@@ -25,8 +25,8 @@ class TokenEmbedding(nn.Module):
             self,
             vocab_size,
             d_model,
-            padding_idx,
-            scale_embeddings
+            padding_idx=0,
+            scale_embeddings=True
     ):
         super().__init__()
 
@@ -53,7 +53,7 @@ class TokenEmbedding(nn.Module):
         )
 
         self.scale = math.sqrt(d_model) if scale_embeddings else 1.0
-        self.register_parameter()
+        self.reset_parameters()
 
     def reset_parameters(self):
         """

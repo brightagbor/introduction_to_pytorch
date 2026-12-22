@@ -5,7 +5,7 @@ import torch
 import torch.nn as nn
 
 
-class SinusoidalPositionalEmbedding(nn.Module):
+class SinusoidalPositionalEncoding(nn.Module):
     """
     Sinusoidal positional encoding from the original Transformer.
     
@@ -19,7 +19,7 @@ class SinusoidalPositionalEmbedding(nn.Module):
     decoder inference.
     """
 
-    def __init__(self, d_model, max_len, dropout):
+    def __init__(self, d_model, max_len=1024, dropout=0.1):
         super().__init__()
 
         if d_model <= 0:
@@ -69,42 +69,54 @@ class SinusoidalPositionalEmbedding(nn.Module):
 
         self.dropout = nn.Dropout(dropout)
 
-    def forward(self, embeddings, positional_offset=0):
+    def forward(
+        self,
+        embeddings: torch.Tensor,
+        position_offset: int = 0,
+    ) -> torch.Tensor:
         """
-        Add positional information to token embeddings.
-        
+        Add sinusoidal positional encodings to token embeddings.
+
         Args:
             embeddings:
-                Tensor with shape (B, L, D).
-        
+                Tensor of shape (batch_size, sequence_length, d_model).
+
             position_offset:
-                Starting position in the positional encoding buffer.        
+                Starting position in the positional encoding table.
+
+        Returns:
+            Tensor of shape (batch_size, sequence_length, d_model).
         """
 
         if embeddings.ndim != 3:
-            raise ValueError("Expected embeddings with shape (B, L, D).")
-
-        if embeddings.shape[-1] != self.d_model:
             raise ValueError(
-                f"Expeted embedding dimension {self.d_model}, "
-                f"got {embeddings.shape[-1]}."
+                "embeddings must have shape (batch_size, sequence_length, d_model)."
             )
 
-        if positional_offset < 0:
+        if embeddings.size(-1) != self.d_model:
+            raise ValueError(
+                f"Expected embedding dimension {self.d_model}, "
+                f"got {embeddings.size(-1)}."
+            )
+
+        if not isinstance(position_offset, int) or isinstance(position_offset, bool):
+            raise TypeError("position_offset must be an integer.")
+
+        if position_offset < 0:
             raise ValueError("position_offset cannot be negative.")
 
-        sequence_length = embeddings.shape[1]
+        sequence_length = embeddings.size(1)
 
-        end_position = positional_offset + sequence_length
+        end_position = position_offset + sequence_length
 
         if end_position > self.max_len:
             raise ValueError(
-                f"Requested position {end_position} exceeds "
-                f"maximum length {self.max_len}"
+                f"Requested positions [{position_offset}, {end_position}) "
+                f"exceed maximum positional encoding length {self.max_len}."
             )
 
-        positional_encoding = self.positional_enoding[
-            :, positional_offset:end_position
+        positional_encoding = self.positional_encoding[
+            :, position_offset:end_position, :
         ]
 
         positional_encoding = positional_encoding.to(
